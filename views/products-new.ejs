@@ -1,0 +1,36 @@
+<%- include('partials/header', { title: 'Add Product - Brand' }) %>
+
+<section class="auth-page">
+  <div class="auth-card product-form-card">
+    <h2>Add Product</h2>
+    <p>Admin only: create a new product in the catalog.</p>
+
+    <% if (formError) { %>
+      <div class="auth-error"><%= formError %></div>
+    <% } %>
+
+    <form action="/admin/products" method="POST" class="auth-form">
+      <label>Name</label>
+      <input type="text" name="name" value="<%= formData.name %>" required />
+
+      <label>Price</label>
+      <input type="number" min="0.01" step="0.01" name="price" value="<%= formData.price %>" required />
+
+      <label>Category</label>
+      <input type="text" name="category" value="<%= formData.category %>" placeholder="electronics, home, clothing" required />
+
+      <label>Image URL/Path</label>
+      <input type="text" name="image" value="<%= formData.image %>" placeholder="/images/tech/2.png" required />
+
+      <label>Description</label>
+      <textarea name="description" rows="4" required><%= formData.description %></textarea>
+
+      <label>Stock</label>
+      <input type="number" min="0" step="1" name="stock" value="<%= formData.stock %>" required />
+
+      <button type="submit" class="btn-auth">Save Product</button>
+    </form>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

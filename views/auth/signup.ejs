@@ -1,0 +1,29 @@
+<%- include('../partials/header', { title: 'Sign Up - Brand' }) %>
+
+<section class="auth-page">
+  <div class="auth-card">
+    <h2>Create Account</h2>
+    <p>Sign up to manage products and orders.</p>
+
+    <% if (authError) { %>
+      <div class="auth-error"><%= authError %></div>
+    <% } %>
+
+    <form action="/signup" method="POST" class="auth-form">
+      <label>Full name</label>
+      <input type="text" name="name" value="<%= formData.name %>" required />
+
+      <label>Email</label>
+      <input type="email" name="email" value="<%= formData.email %>" required />
+
+      <label>Password</label>
+      <input type="password" name="password" minlength="6" required />
+
+      <button type="submit" class="btn-auth">Create account</button>
+    </form>
+
+    <p class="auth-helper">Already have an account? <a href="/login">Login</a></p>
+  </div>
+</section>
+
+<%- include('../partials/footer') %>

@@ -1,0 +1,197 @@
+<%- include('partials/header', { title: 'My Cart - Brand' }) %>
+
+<div class="cart-page">
+
+  <!-- LEFT: Cart items -->
+  <div class="cart-left">
+    <h2 class="cart-title">My cart (<span id="cartCount">0</span>)</h2>
+
+    <div id="cartItems">
+      <!-- Filled by JS -->
+    </div>
+
+    <div class="cart-bottom-bar">
+      <a href="/products" class="btn-back-shop"><i class="fa fa-arrow-left"></i> Back to shop</a>
+      <button class="btn-remove-all" onclick="clearCart()">Remove all</button>
+    </div>
+
+    <!-- Trust badges -->
+    <div class="trust-badges">
+      <div class="trust-item">
+        <i class="fa fa-lock"></i>
+        <div><strong>Secure payment</strong><p>Have you ever finally just</p></div>
+      </div>
+      <div class="trust-item">
+        <i class="fa fa-headset"></i>
+        <div><strong>Customer support</strong><p>Have you ever finally just</p></div>
+      </div>
+      <div class="trust-item">
+        <i class="fa fa-truck"></i>
+        <div><strong>Free delivery</strong><p>Have you ever finally just</p></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RIGHT: Order summary -->
+  <div class="cart-right">
+    <div class="coupon-box">
+      <p style="font-size:13px;color:#555;margin-bottom:8px;">Have a coupon?</p>
+      <div style="display:flex;gap:8px;">
+        <input type="text" placeholder="Add coupon" class="coupon-input" />
+        <button class="btn-apply-coupon">Apply</button>
+      </div>
+    </div>
+
+    <div class="order-summary">
+      <div class="summary-row"><span>Subtotal:</span><span id="subtotal">$0.00</span></div>
+      <div class="summary-row discount"><span>Discount:</span><span id="discount" style="color:#ef4444;">- $0.00</span></div>
+      <div class="summary-row tax"><span>Tax:</span><span id="tax" style="color:#22c55e;">+ $0.00</span></div>
+      <div class="summary-row total-row"><span>Total:</span><span id="total">$0.00</span></div>
+      <button class="btn-checkout" onclick="checkout()">Checkout (<span id="checkoutCount">0</span> items)</button>
+      <div class="payment-icons">
+        <img src="https://img.icons8.com/color/48/amex.png" alt="amex" />
+        <img src="https://img.icons8.com/color/48/mastercard.png" alt="mc" />
+        <img src="https://img.icons8.com/color/48/paypal.png" alt="paypal" />
+        <img src="https://img.icons8.com/color/48/visa.png" alt="visa" />
+        <img src="https://img.icons8.com/color/48/apple-pay.png" alt="applepay" />
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SAVED FOR LATER -->
+<section class="section">
+  <h3 style="font-size:17px;font-weight:700;margin-bottom:16px;">Saved for later</h3>
+  <div class="saved-grid" id="savedGrid">
+    <!-- JS filled -->
+    <div class="saved-placeholder" style="color:#888;font-size:13px;">No saved items.</div>
+  </div>
+</section>
+
+<!-- DISCOUNT BANNER -->
+<div class="discount-banner">
+  <div>
+    <h3>Super discount on more than 100 USD</h3>
+    <p>Have you ever finally just write dummy info</p>
+  </div>
+  <a href="/products" class="btn-shop-now">Shop now</a>
+</div>
+
+<%- include('partials/footer') %>
+
+<script>
+function getCart() { return JSON.parse(localStorage.getItem('cart') || '[]'); }
+function saveCart(cart) { localStorage.setItem('cart', JSON.stringify(cart)); }
+function getSaved() { return JSON.parse(localStorage.getItem('savedLater') || '[]'); }
+function saveSaved(s) { localStorage.setItem('savedLater', JSON.stringify(s)); }
+
+function renderCart() {
+  const cart = getCart();
+  const container = document.getElementById('cartItems');
+  document.getElementById('cartCount').textContent = cart.length;
+  document.getElementById('checkoutCount').textContent = cart.length;
+
+  if (cart.length === 0) {
+    container.innerHTML = '<div style="text-align:center;padding:40px;color:#888;"><i class="fa fa-cart-shopping" style="font-size:48px;margin-bottom:16px;display:block;"></i><p>Your cart is empty.</p><a href="/products" style="color:#2563eb;margin-top:8px;display:inline-block;">Continue Shopping</a></div>';
+    updateTotals([]);
+    return;
+  }
+
+  container.innerHTML = cart.map((item, i) => `
+    <div class="cart-item">
+      <img src="${item.image}" alt="${item.name}" class="cart-item-img" />
+      <div class="cart-item-info">
+        <p class="cart-item-name">${item.name}</p>
+        <p class="cart-item-meta">Size: medium, Color: blue, &nbsp;Material: Plastic</p>
+        <p class="cart-item-seller">Seller: Artel Market</p>
+        <div class="cart-item-btns">
+          <button onclick="removeItem(${i})" class="btn-remove">Remove</button>
+          <button onclick="saveForLater(${i})" class="btn-save-later">Save for later</button>
+        </div>
+      </div>
+      <div class="cart-item-right">
+        <div class="cart-item-price">$${(item.price * item.qty).toFixed(2)}</div>
+        <select class="qty-select" onchange="updateQty(${i}, this.value)">
+          ${[1,2,3,4,5,6,7,8,9,10].map(n => `<option ${item.qty==n?'selected':''}>${n}</option>`).join('')}
+        </select>
+      </div>
+    </div>
+  `).join('');
+  updateTotals(cart);
+}
+
+function updateTotals(cart) {
+  const sub = cart.reduce((s,i) => s + i.price * i.qty, 0);
+  const disc = sub > 100 ? 60 : 0;
+  const tax = sub * 0.01;
+  const total = sub - disc + tax;
+  document.getElementById('subtotal').textContent = '$' + sub.toFixed(2);
+  document.getElementById('discount').textContent = '- $' + disc.toFixed(2);
+  document.getElementById('tax').textContent = '+ $' + tax.toFixed(2);
+  document.getElementById('total').textContent = '$' + total.toFixed(2);
+}
+
+function removeItem(i) {
+  const cart = getCart(); cart.splice(i, 1); saveCart(cart); renderCart();
+}
+
+function updateQty(i, qty) {
+  const cart = getCart(); cart[i].qty = parseInt(qty); saveCart(cart); renderCart();
+}
+
+function clearCart() {
+  if (confirm('Remove all items?')) { saveCart([]); renderCart(); }
+}
+
+function saveForLater(i) {
+  const cart = getCart();
+  const saved = getSaved();
+  saved.push(cart[i]);
+  saveSaved(saved);
+  cart.splice(i, 1);
+  saveCart(cart);
+  renderCart();
+  renderSaved();
+}
+
+function renderSaved() {
+  const saved = getSaved();
+  const grid = document.getElementById('savedGrid');
+  if (saved.length === 0) {
+    grid.innerHTML = '<div class="saved-placeholder" style="color:#888;font-size:13px;">No saved items.</div>';
+    return;
+  }
+  grid.innerHTML = saved.map((item, i) => `
+    <div class="saved-card">
+      <div class="saved-img"><img src="${item.image}" alt="${item.name}" /></div>
+      <div class="saved-price">$${item.price.toFixed(2)}</div>
+      <div class="saved-name">${item.name}</div>
+      <button class="btn-move-cart" onclick="moveToCart(${i})">
+        <i class="fa fa-cart-shopping"></i> Move to cart
+      </button>
+    </div>
+  `).join('');
+}
+
+function moveToCart(i) {
+  const saved = getSaved();
+  const cart = getCart();
+  const item = saved[i];
+  const ex = cart.find(c => c.id === item.id);
+  if (ex) ex.qty++; else cart.push({...item, qty:1});
+  saveCart(cart);
+  saved.splice(i, 1);
+  saveSaved(saved);
+  renderCart();
+  renderSaved();
+}
+
+function checkout() {
+  const cart = getCart();
+  if (cart.length === 0) { alert('Your cart is empty!'); return; }
+  alert('Proceeding to checkout with ' + cart.length + ' items.\n(Payment integration - Week 3)');
+}
+
+renderCart();
+renderSaved();
+</script>

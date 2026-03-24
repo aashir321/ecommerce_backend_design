@@ -1,0 +1,192 @@
+<%- include('partials/header', { title: product.name + ' - Brand' }) %>
+
+<!-- BREADCRUMB -->
+<div class="breadcrumb">
+  <a href="/">Home</a> <span>›</span>
+  <a href="/products">Clothings</a> <span>›</span>
+  <a href="/products?category=<%= product.category %>">Men's wear</a> <span>›</span>
+  <span>Summer clothing</span>
+</div>
+
+<!-- ===== DETAIL TOP ===== -->
+<div class="detail-top">
+
+  <!-- Left: Images -->
+  <div class="detail-images">
+    <div class="main-img-box">
+      <img src="<%= product.image %>" alt="<%= product.name %>" id="mainImg" />
+    </div>
+    <div class="thumb-row">
+      <img src="<%= product.image %>" class="thumb active" onclick="changeImg(this)" alt="thumb" />
+      <img src="<%= product.image %>" class="thumb" onclick="changeImg(this)" alt="thumb" />
+      <img src="<%= product.image %>" class="thumb" onclick="changeImg(this)" alt="thumb" />
+      <img src="<%= product.image %>" class="thumb" onclick="changeImg(this)" alt="thumb" />
+      <img src="<%= product.image %>" class="thumb" onclick="changeImg(this)" alt="thumb" />
+      <img src="<%= product.image %>" class="thumb" onclick="changeImg(this)" alt="thumb" />
+    </div>
+  </div>
+
+  <!-- Middle: Info -->
+  <div class="detail-info">
+    <div class="detail-stock"><i class="fa fa-check" style="color:#22c55e;"></i> In stock</div>
+    <h1 class="detail-title"><%= product.name %></h1>
+
+    <div class="detail-rating">
+      <span class="stars-gold">★★★★★</span>
+      <span class="rating-score">9.3</span>
+      <span class="rating-sep">|</span>
+      <i class="fa fa-comment" style="color:#888;font-size:12px;"></i>
+      <span class="review-count">32 reviews</span>
+      <span class="rating-sep">|</span>
+      <i class="fa fa-bag-shopping" style="color:#888;font-size:12px;"></i>
+      <span class="sold-count">154 sold</span>
+    </div>
+
+    <!-- Pricing tiers -->
+    <div class="pricing-tiers">
+      <div class="tier active-tier">
+        <div class="tier-price">$<%= product.price.toFixed(2) %></div>
+        <div class="tier-qty">50-100 pcs</div>
+      </div>
+      <div class="tier">
+        <div class="tier-price">$<%= (product.price * 0.92).toFixed(2) %></div>
+        <div class="tier-qty">100-700 pcs</div>
+      </div>
+      <div class="tier">
+        <div class="tier-price">$<%= (product.price * 0.80).toFixed(2) %></div>
+        <div class="tier-qty">700+ pcs</div>
+      </div>
+    </div>
+
+    <!-- Specs table -->
+    <table class="detail-specs-table">
+      <tr><td class="spec-label">Price:</td><td>Negotiable</td></tr>
+      <tr><td class="spec-label">Type:</td><td>Classic shoes</td></tr>
+      <tr><td class="spec-label">Material:</td><td>Plastic material</td></tr>
+      <tr><td class="spec-label">Design:</td><td>Modern nice</td></tr>
+      <tr><td class="spec-label">Customization:</td><td>Customized logo and design custom packages</td></tr>
+      <tr><td class="spec-label">Protection:</td><td>Refund Policy</td></tr>
+      <tr><td class="spec-label">Warranty:</td><td>2 years full warranty</td></tr>
+    </table>
+  </div>
+
+  <!-- Right: Supplier card -->
+  <div class="supplier-card">
+    <div class="supplier-header">
+      <div class="supplier-avatar">R</div>
+      <div>
+        <div class="supplier-label">Supplier</div>
+        <div class="supplier-name">Guanjoi Trading LLC</div>
+      </div>
+    </div>
+    <div class="supplier-meta">
+      <div><img src="/images/flags/de.png" alt="DE" style="height:14px;vertical-align:middle;margin-right:6px;">Germany, Berlin</div>
+      <div><i class="fa fa-shield-halved" style="color:#2563eb;font-size:12px;margin-right:6px;"></i>Verified Seller</div>
+      <div><i class="fa fa-globe" style="color:#2563eb;font-size:12px;margin-right:6px;"></i>Worldwide shipping</div>
+    </div>
+    <button class="btn-send-inquiry" style="width:100%;margin-top:12px;">Send inquiry</button>
+    <a href="#" class="supplier-profile-link">Seller's profile</a>
+    <div class="save-later"><i class="fa fa-heart" style="margin-right:6px;"></i>Save for later</div>
+  </div>
+
+</div>
+
+<!-- ===== DETAIL BOTTOM ===== -->
+<div class="detail-bottom">
+
+  <!-- Left: Tabs + Description -->
+  <div class="detail-tabs-section">
+    <div class="detail-tabs">
+      <button class="tab-btn active" onclick="switchTab(this,'description')">Description</button>
+      <button class="tab-btn" onclick="switchTab(this,'reviews')">Reviews</button>
+      <button class="tab-btn" onclick="switchTab(this,'shipping')">Shipping</button>
+      <button class="tab-btn" onclick="switchTab(this,'seller')">About seller</button>
+    </div>
+
+    <div id="tab-description" class="tab-content active-tab">
+      <p style="font-size:13px;color:#555;line-height:1.8;margin-bottom:16px;"><%= product.description %> Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+
+      <table class="specs-full-table">
+        <tr><td>Model</td><td>#8786867</td></tr>
+        <tr><td>Style</td><td>Classic style</td></tr>
+        <tr><td>Certificate</td><td>ISO-898921212</td></tr>
+        <tr><td>Size</td><td>34mm x 450mm x 19mm</td></tr>
+        <tr><td>Memory</td><td>36GB RAM</td></tr>
+      </table>
+
+      <ul class="feature-list">
+        <li><i class="fa fa-check" style="color:#2563eb;margin-right:8px;"></i>Some great feature name here</li>
+        <li><i class="fa fa-check" style="color:#2563eb;margin-right:8px;"></i>Lorem ipsum dolor sit amet, consectetur</li>
+        <li><i class="fa fa-check" style="color:#2563eb;margin-right:8px;"></i>Duis aute irure dolor in reprehenderit</li>
+        <li><i class="fa fa-check" style="color:#2563eb;margin-right:8px;"></i>Some great feature name here</li>
+      </ul>
+    </div>
+
+    <div id="tab-reviews" class="tab-content">
+      <p style="font-size:14px;color:#888;padding:20px 0;">No reviews yet.</p>
+    </div>
+    <div id="tab-shipping" class="tab-content">
+      <p style="font-size:14px;color:#888;padding:20px 0;">Ships worldwide. Delivery in 7-14 business days.</p>
+    </div>
+    <div id="tab-seller" class="tab-content">
+      <p style="font-size:14px;color:#888;padding:20px 0;">Guanjoi Trading LLC — Verified seller from Germany, Berlin.</p>
+    </div>
+  </div>
+
+  <!-- Right: You may like -->
+  <div class="you-may-like">
+    <h4>You may like</h4>
+    <% relatedProducts.slice(0,5).forEach(p => { %>
+    <a href="/products/<%= p.id %>" class="may-like-item">
+      <img src="<%= p.image %>" alt="<%= p.name %>" />
+      <div>
+        <p><%= p.name %></p>
+        <span>$<%= p.price.toFixed(2) %> - $<%= (p.price * 1.2).toFixed(2) %></span>
+      </div>
+    </a>
+    <% }) %>
+  </div>
+
+</div>
+
+<!-- ===== RELATED PRODUCTS ===== -->
+<section class="section">
+  <h3 style="font-size:17px;font-weight:700;margin-bottom:16px;">Related products</h3>
+  <div class="related-products-grid">
+    <% relatedProducts.forEach(p => { %>
+    <a href="/products/<%= p.id %>" class="related-card">
+      <div class="related-img">
+        <img src="<%= p.image %>" alt="<%= p.name %>" />
+      </div>
+      <p class="related-name"><%= p.name %></p>
+      <p class="related-price">$<%= p.price.toFixed(2) %> - $<%= (p.price * 1.2).toFixed(2) %></p>
+    </a>
+    <% }) %>
+  </div>
+</section>
+
+<!-- ===== DISCOUNT BANNER ===== -->
+<div class="discount-banner">
+  <div>
+    <h3>Super discount on more than 100 USD</h3>
+    <p>Have you ever finally just write dummy info</p>
+  </div>
+  <a href="/products" class="btn-shop-now">Shop now</a>
+</div>
+
+<%- include('partials/footer') %>
+
+<script>
+function changeImg(el) {
+  document.getElementById('mainImg').src = el.src;
+  document.querySelectorAll('.thumb').forEach(i => i.classList.remove('active'));
+  el.classList.add('active');
+}
+
+function switchTab(btn, tabId) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active-tab'));
+  btn.classList.add('active');
+  document.getElementById('tab-' + tabId).classList.add('active-tab');
+}
+</script>

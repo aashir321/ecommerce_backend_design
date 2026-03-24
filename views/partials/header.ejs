@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title><%= title || 'Brand - Ecommerce' %></title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+
+<nav class="navbar-top">
+  <a href="/" class="brand">
+    <img src="/images/misc/logo.png" alt="Brand" style="height:34px;" />
+  </a>
+  <form class="search-bar" action="/products" method="GET">
+    <input type="text" name="search" placeholder="Search" value="<%= typeof search !== 'undefined' ? search : '' %>" />
+    <select name="category">
+      <option value="" <%= (typeof category !== 'undefined' ? category : '') === '' ? 'selected' : '' %>>All category</option>
+      <option value="electronics" <%= (typeof category !== 'undefined' ? category : '') === 'electronics' ? 'selected' : '' %>>Electronics</option>
+      <option value="clothing" <%= (typeof category !== 'undefined' ? category : '') === 'clothing' ? 'selected' : '' %>>Clothes and wear</option>
+      <option value="home" <%= (typeof category !== 'undefined' ? category : '') === 'home' ? 'selected' : '' %>>Home interiors</option>
+    </select>
+    <button type="submit">Search</button>
+  </form>
+  <div class="nav-actions">
+    <% if (currentUser) { %>
+      <div class="nav-action-item"><i class="fa fa-user"></i><span><%= currentUser.name %></span></div>
+      <% if (currentUser.role === 'admin') { %>
+        <a href="/admin/products/new" class="nav-action-item" style="text-decoration:none;color:inherit;">
+          <i class="fa fa-square-plus"></i><span>Add product</span>
+        </a>
+      <% } %>
+      <form action="/logout" method="POST" class="nav-action-item" style="margin:0;">
+        <button type="submit" style="background:none;border:none;color:inherit;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;">
+          <i class="fa fa-right-from-bracket"></i><span>Logout</span>
+        </button>
+      </form>
+    <% } else { %>
+      <a href="/login" class="nav-action-item" style="text-decoration:none;color:inherit;">
+        <i class="fa fa-right-to-bracket"></i><span>Login</span>
+      </a>
+      <a href="/signup" class="nav-action-item" style="text-decoration:none;color:inherit;">
+        <i class="fa fa-user-plus"></i><span>Signup</span>
+      </a>
+    <% } %>
+    <div class="nav-action-item"><i class="fa fa-comment"></i><span>Message</span></div>
+    <div class="nav-action-item"><i class="fa fa-heart"></i><span>Wishlist</span></div>
+    <a href="/cart" class="nav-action-item" style="text-decoration:none;color:inherit;">
+      <i class="fa fa-cart-shopping"></i><span>My cart</span>
+    </a>
+  </div>
+</nav>
+
+<nav class="navbar-bottom">
+  <ul class="nav-links">
+    <li><a href="#" class="all-category-btn"><i class="fa fa-bars"></i> All category</a></li>
+    <li><a href="#">Hot offers</a></li>
+    <li><a href="#">Gift boxes</a></li>
+    <li><a href="#">Projects</a></li>
+    <li><a href="#">Menu item</a></li>
+    <li><a href="#">Help <i class="fa fa-chevron-down" style="font-size:10px"></i></a></li>
+  </ul>
+  <div class="nav-right-options">
+    <select><option>English, USD</option><option>Urdu, PKR</option></select>
+    <span>Ship to <img src="/images/flags/de.png" alt="DE" style="height:14px;vertical-align:middle;margin:0 4px;"> <i class="fa fa-chevron-down" style="font-size:10px"></i></span>
+  </div>
+</nav>

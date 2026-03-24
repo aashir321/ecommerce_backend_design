@@ -1,0 +1,204 @@
+<%- include('partials/header') %>
+<!-- ===================== HERO SECTION ===================== -->
+<section class="hero-section">
+  <!-- Category Sidebar -->
+  <div class="category-sidebar">
+    <ul>
+      <li class="active">Automobiles</li>
+      <li>Clothes and wear</li>
+      <li>Home interiors</li>
+      <li>Computer and tech</li>
+      <li>Tools, equipments</li>
+      <li>Sports and outdoor</li>
+      <li>Animal and pets</li>
+      <li>Machinery tools</li>
+      <li>More category</li>
+    </ul>
+  </div>
+
+  <!-- Hero Banner -->
+  <div class="hero-banner">
+    <div class="hero-text">
+      <h2>Latest trending<br><strong>Electronic items</strong></h2>
+      <a href="/products" class="btn-learn-more">Learn more</a>
+    </div>
+    <img src="/images/backgrounds/banner.png" alt="Electronics Banner" />
+  </div>
+
+  <!-- Hero Right Panel -->
+  <div class="hero-right">
+    <div class="user-card">
+      <div class="user-avatar"><i class="fa fa-user"></i></div>
+      <p>Hi, user</p>
+      <span>let's get started</span>
+      <a href="#" class="btn-join">Join now</a>
+      <a href="#" class="btn-login">Log in</a>
+    </div>
+    <div class="promo-card promo-orange">
+      Get US $10 off<br>with a new supplier
+    </div>
+    <div class="promo-card promo-teal">
+      Send quotes with<br>supplier preferences
+    </div>
+  </div>
+</section>
+
+<!-- ===================== DEALS AND OFFERS ===================== -->
+<section class="section">
+  <div style="display:flex;align-items:flex-start;gap:24px;margin-bottom:16px;">
+    <div class="section-title">
+      <h3>Deals and offers</h3>
+      <p>Hygiene equipments</p>
+      <div class="countdown">
+        <div class="countdown-box"><span id="days">04</span><small>Days</small></div>
+        <div class="countdown-box"><span id="hours">13</span><small>Hour</small></div>
+        <div class="countdown-box"><span id="mins">34</span><small>Min</small></div>
+        <div class="countdown-box"><span id="secs">56</span><small>Sec</small></div>
+      </div>
+    </div>
+  </div>
+  <div class="deals-grid">
+    <% deals.forEach(deal => { %>
+    <a href="/products/<%= deal.id %>" class="deal-card">
+      <img src="<%= deal.image %>" alt="<%= deal.name %>" />
+      <p><%= deal.name %></p>
+      <span class="discount-badge">-<%= deal.discount %>%</span>
+    </a>
+    <% }) %>
+  </div>
+</section>
+
+<!-- ===================== CATEGORY PRODUCT BLOCKS ===================== -->
+<div class="cat-products-section">
+  <!-- Home and outdoor -->
+  <div class="cat-block">
+    <div class="cat-block-info" style="background:#f8f5e4;">
+      <div>
+        <h4>Home and outdoor</h4>
+        <img src="/images/backgrounds/image98.png" alt="Home" />
+      </div>
+      <a href="/products?category=home" class="btn-source">Source now</a>
+    </div>
+    <div class="cat-products-grid">
+      <% homeProducts.forEach(p => { %>
+      <a href="/products/<%= p.id %>" class="mini-product">
+        <img src="<%= p.image %>" alt="<%= p.name %>" />
+        <p><%= p.name %></p>
+        <small>From USD <%= p.price %></small>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+
+  <!-- Consumer electronics -->
+  <div class="cat-block">
+    <div class="cat-block-info" style="background:#e8f0fe;">
+      <div>
+        <h4>Consumer electronics and gadgets</h4>
+        <img src="/images/backgrounds/group969.png" alt="Electronics" />
+      </div>
+      <a href="/products?category=electronics" class="btn-source">Source now</a>
+    </div>
+    <div class="cat-products-grid">
+      <% electronicsProducts.forEach(p => { %>
+      <a href="/products/<%= p.id %>" class="mini-product">
+        <img src="<%= p.image %>" alt="<%= p.name %>" />
+        <p><%= p.name %></p>
+        <small>From USD <%= p.price %></small>
+      </a>
+      <% }) %>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== SUPPLIER BANNER ===================== -->
+<section class="supplier-banner">
+  <div class="supplier-banner-text">
+    <h2>An easy way to send<br>requests to all suppliers</h2>
+    <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit,<br>sed do eiusmod tempor incididunt.</p>
+  </div>
+  <div class="supplier-form-card">
+    <h4>Send quote to suppliers</h4>
+    <input type="text" placeholder="What item you need?" />
+    <textarea placeholder="Type more details"></textarea>
+    <div class="quantity-row">
+      <input type="number" placeholder="Quantity" />
+      <select><option>Pcs</option><option>Kg</option><option>Box</option></select>
+    </div>
+    <button class="btn-send-inquiry">Send inquiry</button>
+  </div>
+</section>
+
+<!-- ===================== RECOMMENDED ITEMS ===================== -->
+<section class="section">
+  <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Recommended items</h3>
+  <div class="products-grid">
+    <% featuredProducts.forEach(product => { %>
+    <a href="/products/<%= product.id %>" class="product-card" style="display:block;">
+      <img src="<%= product.image %>" alt="<%= product.name %>" />
+      <div class="price">$<%= product.price.toFixed(2) %></div>
+      <div class="name"><%= product.name %></div>
+    </a>
+    <% }) %>
+  </div>
+</section>
+
+<!-- ===================== EXTRA SERVICES ===================== -->
+<section class="section">
+  <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Our extra services</h3>
+  <div class="services-grid">
+    <div class="service-card">
+      <img src="/images/backgrounds/mask.png" alt="Source" />
+      <div class="service-icon"><i class="fa fa-magnifying-glass"></i></div>
+      <p>Source from<br>Industry Hubs</p>
+    </div>
+    <div class="service-card">
+      <img src="/images/backgrounds/mask1.png" alt="Customize" />
+      <div class="service-icon"><i class="fa fa-box-archive"></i></div>
+      <p>Customize Your<br>Products</p>
+    </div>
+    <div class="service-card">
+      <img src="/images/backgrounds/image106.png" alt="Shipping" />
+      <div class="service-icon"><i class="fa fa-paper-plane"></i></div>
+      <p>Fast, reliable shipping<br>by ocean or air</p>
+    </div>
+    <div class="service-card">
+      <img src="/images/backgrounds/image107.png" alt="Monitor" />
+      <div class="service-icon"><i class="fa fa-shield-halved"></i></div>
+      <p>Product monitoring<br>and inspection</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SUPPLIERS BY REGION ===================== -->
+<section class="section">
+  <h3 style="font-size:18px;font-weight:700;margin-bottom:16px;">Suppliers by region</h3>
+  <div class="region-grid">
+    <div class="region-item"><img src="/images/flags/ae.png" alt="AE"><div><p>Arabic Emirates</p><small>shopname.ae</small></div></div>
+    <div class="region-item"><img src="/images/flags/us.png" alt="AU"><div><p>Australia</p><small>shopname.au</small></div></div>
+    <div class="region-item"><img src="/images/flags/us.png" alt="US"><div><p>United States</p><small>shopname.us</small></div></div>
+    <div class="region-item"><img src="/images/flags/ru.png" alt="RU"><div><p>Russia</p><small>shopname.ru</small></div></div>
+    <div class="region-item"><img src="/images/flags/it.png" alt="IT"><div><p>Italy</p><small>shopname.it</small></div></div>
+    <div class="region-item"><img src="/images/flags/dk.png" alt="DK"><div><p>Denmark</p><small>denmark.com.dk</small></div></div>
+    <div class="region-item"><img src="/images/flags/fr.png" alt="FR"><div><p>France</p><small>shopname.fr</small></div></div>
+    <div class="region-item"><img src="/images/flags/ae.png" alt="AE"><div><p>Arabic Emirates</p><small>shopname.ae</small></div></div>
+    <div class="region-item"><img src="/images/flags/cn.png" alt="CN"><div><p>China</p><small>shopname.cn</small></div></div>
+    <div class="region-item"><img src="/images/flags/gb.png" alt="GB"><div><p>Great Britain</p><small>shopname.co.uk</small></div></div>
+  </div>
+</section>
+
+<%- include('partials/footer') %>
+
+<script>
+  let endTime = new Date().getTime() + (4*86400 + 13*3600 + 34*60 + 56)*1000;
+  function updateCountdown() {
+    let diff = endTime - new Date().getTime();
+    if (diff < 0) return;
+    document.getElementById('days').textContent  = String(Math.floor(diff/86400000)).padStart(2,'0');
+    document.getElementById('hours').textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+    document.getElementById('mins').textContent  = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+    document.getElementById('secs').textContent  = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+  }
+  setInterval(updateCountdown, 1000);
+  updateCountdown();
+</script>

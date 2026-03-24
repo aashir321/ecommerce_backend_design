@@ -1,0 +1,201 @@
+<%- include('partials/header', { title: 'Products - Brand' }) %>
+
+<div class="breadcrumb">
+  <a href="/">Home</a> <span>›</span>
+  <a href="#">Clothings</a> <span>›</span>
+  <a href="#">Men's wear</a> <span>›</span>
+  <span><% if (typeof search !== 'undefined' && search) { %><%= search %><% } else if (typeof category !== 'undefined' && category) { %><%= category %><% } else { %>All Products<% } %></span>
+</div>
+
+<div class="listing-layout">
+  <!-- FILTER SIDEBAR -->
+  <aside class="filter-sidebar">
+    <div class="filter-group">
+      <div class="filter-group-header"><h5>Category</h5><i class="fa fa-chevron-up"></i></div>
+      <ul class="filter-list">
+        <li class="active-filter">Mobile accessory</li>
+        <li>Electronics</li>
+        <li>Smartphones</li>
+        <li>Modern tech</li>
+      </ul>
+      <a href="#" class="see-all-link">See all</a>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-header"><h5>Brands</h5><i class="fa fa-chevron-up"></i></div>
+      <label class="filter-checkbox"><input type="checkbox" /> Samsung</label>
+      <label class="filter-checkbox"><input type="checkbox" /> Apple</label>
+      <label class="filter-checkbox"><input type="checkbox" /> Huawei</label>
+      <label class="filter-checkbox"><input type="checkbox" /> Pocco</label>
+      <label class="filter-checkbox"><input type="checkbox" /> Lenovo</label>
+      <a href="#" class="see-all-link">See all</a>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-header"><h5>Features</h5><i class="fa fa-chevron-up"></i></div>
+      <label class="filter-checkbox"><input type="checkbox" /> Metallic</label>
+      <label class="filter-checkbox"><input type="checkbox" /> Plastic cover</label>
+      <label class="filter-checkbox"><input type="checkbox" /> 8GB Ram</label>
+      <label class="filter-checkbox"><input type="checkbox" /> Super power</label>
+      <label class="filter-checkbox"><input type="checkbox" /> Large Memory</label>
+      <a href="#" class="see-all-link">See all</a>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-header"><h5>Price range</h5><i class="fa fa-chevron-up"></i></div>
+      <input type="range" min="0" max="999999" value="500" class="price-range-input" />
+      <div class="price-range-inputs">
+        <div class="price-input-box"><label>Min</label><input type="number" value="0" /></div>
+        <div class="price-input-box"><label>Max</label><input type="number" value="999999" /></div>
+      </div>
+      <button class="btn-apply-filter">Apply</button>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-header"><h5>Condition</h5><i class="fa fa-chevron-up"></i></div>
+      <label class="filter-radio"><input type="radio" name="condition" checked /> Any</label>
+      <label class="filter-radio"><input type="radio" name="condition" /> Refurbished</label>
+      <label class="filter-radio"><input type="radio" name="condition" /> Brand new</label>
+      <label class="filter-radio"><input type="radio" name="condition" /> Old items</label>
+    </div>
+    <div class="filter-group">
+      <div class="filter-group-header"><h5>Ratings</h5><i class="fa fa-chevron-up"></i></div>
+      <label class="filter-checkbox"><input type="checkbox" /> <span class="stars-gold">★★★★★</span></label>
+      <label class="filter-checkbox"><input type="checkbox" /> <span class="stars-gold">★★★★</span>☆</label>
+      <label class="filter-checkbox"><input type="checkbox" /> <span class="stars-gold">★★★</span>☆☆</label>
+      <label class="filter-checkbox"><input type="checkbox" /> <span class="stars-gold">★★</span>☆☆☆</label>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <div class="listing-main">
+    <!-- Topbar -->
+    <div class="listing-topbar">
+      <p class="results-count">
+        <strong><%= totalProducts %></strong> items in
+        <strong><% if (typeof search !== 'undefined' && search) { %>"<%= search %>"<% } else if (typeof category !== 'undefined' && category) { %><%= category %><% } else { %>All Products<% } %></strong>
+      </p>
+      <div class="topbar-right">
+        <label class="verified-check"><input type="checkbox" checked /> Verified only</label>
+        <select class="sort-select"><option>Featured</option><option>Price: Low to High</option><option>Price: High to Low</option></select>
+        <div class="view-toggle">
+          <button class="view-btn active" id="gridBtn" onclick="setView('grid')"><i class="fa fa-grip"></i></button>
+          <button class="view-btn" id="listBtn" onclick="setView('list')"><i class="fa fa-list"></i></button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Products Grid (default) -->
+    <% if (products.length === 0) { %>
+      <div class="empty-state"><i class="fa fa-box-open"></i><p>No products found.</p><a href="/products">Browse all</a></div>
+    <% } else { %>
+    <div class="pg-grid" id="productsContainer">
+      <% products.forEach(product => { %>
+      <div class="pg-card">
+        <div class="pg-card-img">
+          <img src="<%= product.image %>" alt="<%= product.name %>" />
+          <div class="pg-card-actions">
+            <button class="pg-action-btn wishlist-btn" title="Wishlist"><i class="fa fa-heart"></i></button>
+            <button class="pg-action-btn cart-btn" title="Add to cart" onclick="addToCart('<%= product.id %>','<%= product.name %>','<%= product.price %>','<%= product.image %>')">
+              <i class="fa fa-cart-shopping"></i>
+            </button>
+          </div>
+        </div>
+        <div class="pg-card-body">
+          <div class="pg-price">$<%= product.price.toFixed(2) %> <span class="pg-old-price">$<%= (product.price*1.15).toFixed(2) %></span></div>
+          <a href="/products/<%= product.id %>" class="pg-name"><%= product.name %></a>
+          <div class="pg-rating"><span class="stars-gold">★★★★</span>☆ <span style="color:#888;font-size:11px;">7.5</span></div>
+        </div>
+      </div>
+      <% }) %>
+    </div>
+    <% } %>
+
+    <!-- Pagination -->
+    <div class="pagination-bar">
+      <div class="show-per-page">
+        Show
+        <select onchange="updatePageSize(this.value)">
+          <% pagination.limitOptions.forEach(option => { %>
+            <option value="<%= option %>" <%= pagination.limit === option ? 'selected' : '' %>><%= option %></option>
+          <% }) %>
+        </select>
+      </div>
+      <div class="pagination-btns">
+        <% if (pagination.hasPrev) { %>
+          <a href="<%= pagination.prevUrl %>" class="pg-btn"><i class="fa fa-chevron-left"></i></a>
+        <% } else { %>
+          <span class="pg-btn" style="opacity:.5;pointer-events:none;"><i class="fa fa-chevron-left"></i></span>
+        <% } %>
+
+        <% pagination.pages.forEach(p => { %>
+          <a href="<%= p.url %>" class="pg-btn <%= p.isCurrent ? 'active' : '' %>"><%= p.number %></a>
+        <% }) %>
+
+        <% if (pagination.hasNext) { %>
+          <a href="<%= pagination.nextUrl %>" class="pg-btn"><i class="fa fa-chevron-right"></i></a>
+        <% } else { %>
+          <span class="pg-btn" style="opacity:.5;pointer-events:none;"><i class="fa fa-chevron-right"></i></span>
+        <% } %>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE PRODUCTS SLIDER (hidden on desktop) -->
+<div class="mobile-products-slider">
+  <h3>Products</h3>
+  <div class="mobile-slider-track">
+    <% products.forEach(product => { %>
+    <div class="mobile-slide-card">
+      <div class="mobile-slide-img">
+        <img src="<%= product.image %>" alt="<%= product.name %>" />
+        <button class="mobile-wishlist-btn"><i class="fa fa-heart"></i></button>
+      </div>
+      <div class="mobile-slide-info">
+        <div class="pg-price">$<%= product.price.toFixed(2) %></div>
+        <a href="/products/<%= product.id %>" class="pg-name"><%= product.name %></a>
+        <button class="mobile-add-cart" onclick="addToCart('<%= product.id %>','<%= product.name %>','<%= product.price %>','<%= product.image %>')">
+          <i class="fa fa-cart-shopping"></i> Add to cart
+        </button>
+      </div>
+    </div>
+    <% }) %>
+  </div>
+</div>
+
+<%- include('partials/footer') %>
+
+<script>
+function setView(type) {
+  const c = document.getElementById('productsContainer');
+  document.getElementById('gridBtn').classList.toggle('active', type==='grid');
+  document.getElementById('listBtn').classList.toggle('active', type==='list');
+  c.className = type === 'grid' ? 'pg-grid' : 'pg-list';
+}
+
+function addToCart(id, name, price, image) {
+  let cart = JSON.parse(localStorage.getItem('cart') || '[]');
+  const existing = cart.find(i => i.id === id);
+  if (existing) { existing.qty++; }
+  else { cart.push({ id, name, price: parseFloat(price), image, qty: 1 }); }
+  localStorage.setItem('cart', JSON.stringify(cart));
+  showCartToast(name);
+}
+
+function showCartToast(name) {
+  let t = document.getElementById('cartToast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'cartToast';
+    t.style.cssText = 'position:fixed;bottom:24px;right:24px;background:#2563eb;color:#fff;padding:12px 20px;border-radius:8px;font-size:13px;z-index:9999;box-shadow:0 4px 16px rgba(0,0,0,0.2);';
+    document.body.appendChild(t);
+  }
+  t.textContent = '✓ Added to cart: ' + name;
+  t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 2500);
+}
+
+function updatePageSize(size) {
+  const params = new URLSearchParams(window.location.search);
+  params.set('limit', size);
+  params.set('page', '1');
+  window.location.href = '/products?' + params.toString();
+}
+</script>
